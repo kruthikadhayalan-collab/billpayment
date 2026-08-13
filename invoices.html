@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Invoices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-recharge" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M7 3h8l3 3v15H7z"/><path d="M10 11h6M10 15h6"/></symbol>
+  <symbol id="i-reminder" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="15" width="3" height="3"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></symbol>
+</svg>
+
+<section id="screen-dashboard">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-brand">Rupaiya</div></div>
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <div class="avatar" id="avatar-initial">D</div>
+        <div><div class="profile-name" id="profile-name">Demo User</div><div class="profile-role">Verified customer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <button class="nav-item" onclick="window.location.href='dashboard.html'"><svg class="icon"><use href="#i-dashboard"/></svg><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item" onclick="window.location.href='recharge.html'"><svg class="icon"><use href="#i-recharge"/></svg><span class="nav-label">Recharge</span></button>
+      <button class="nav-item" onclick="window.location.href='bills.html'"><svg class="icon"><use href="#i-bill"/></svg><span class="nav-label">Utility Bills</span></button>
+      <button class="nav-item" onclick="window.location.href='transactions.html'"><svg class="icon"><use href="#i-history"/></svg><span class="nav-label">Transaction History</span></button>
+      <button class="nav-item active" onclick="window.location.href='invoices.html'"><svg class="icon"><use href="#i-invoice"/></svg><span class="nav-label">Invoices</span></button>
+      <button class="nav-item" onclick="alert('Payment Reminders is not part of this project phase yet')"><svg class="icon"><use href="#i-reminder"/></svg><span class="nav-label">Payment Reminders</span></button>
+      <button class="nav-item" onclick="alert('Analytics is not part of this project phase yet')"><svg class="icon"><use href="#i-analytics"/></svg><span class="nav-label">Analytics</span></button>
+      <button class="nav-item" onclick="alert('Reports is an admin-module feature')"><svg class="icon"><use href="#i-reports"/></svg><span class="nav-label">Reports</span></button>
+      <button class="nav-item" onclick="openLogoutModal()"><svg class="icon"><use href="#i-logout"/></svg><span class="nav-label">Logout</span></button>
+    </nav>
+
+    <main class="main-content">
+
+      <!-- LIST VIEW -->
+      <div id="view-list">
+        <div class="content-header">
+          <div>
+            <div class="content-title">Invoices</div>
+            <div class="content-subtitle">Download or view a receipt for any successful payment.</div>
+          </div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Invoice ID</th><th>Category</th><th>Provider</th><th>Amount</th><th>Issued</th><th></th></tr></thead>
+            <tbody id="invoice-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DETAIL VIEW -->
+      <div id="view-detail" style="display:none">
+        <div class="content-header">
+          <button class="btn-secondary" style="flex:none;padding:9px 16px" onclick="showList()">
+            <span style="display:flex;align-items:center;gap:7px"><svg class="icon" style="width:15px;height:15px"><use href="#i-back"/></svg>Back to invoices</span>
+          </button>
+          <button class="btn-primary" style="flex:none;width:auto;margin:0;padding:9px 16px" onclick="window.print()">
+            <span style="display:flex;align-items:center;gap:7px"><svg class="icon" style="width:15px;height:15px"><use href="#i-print"/></svg>Print / Save as PDF</span>
+          </button>
+        </div>
+        <div class="flow-shell" id="invoice-detail-wrap"></div>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal-box">
+    <div class="modal-title">Log out of Rupaiya?</div>
+    <div class="modal-text">You'll need to sign in again to access your dashboard.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="document.getElementById('logout-modal').classList.remove('active')">Cancel</button>
+      <button class="btn-danger" onclick="clearSession(function(){ window.location.href = 'login.html'; })">Log out</button>
+    </div>
+  </div>
+</div>
+
+<script src="accounts.js"></script>
+<script src="data.js"></script>
+<script>
+
+  var currentAccount = null;
+  var myInvoicesList = [];
+
+  requireSession(function (account) {
+    currentAccount = account;
+    document.getElementById('profile-name').textContent = account.name;
+    document.getElementById('avatar-initial').textContent = account.name.charAt(0).toUpperCase();
+
+    loadInvoiceList(function () {
+      var byId = getQueryParam('id');
+      var byTxn = getQueryParam('transaction');
+      if (byId) {
+        fetchInvoiceById(byId, showDetail, showListError);
+      } else if (byTxn) {
+        fetchInvoiceByTransaction(byTxn, showDetail, showListError);
+      }
+    });
+  });
+
+  function loadInvoiceList(afterLoad) {
+    document.getElementById('invoice-body').innerHTML =
+      '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Loading...</td></tr>';
+
+    fetchInvoices(function (data) {
+      myInvoicesList = data;
+      renderInvoiceList();
+      if (afterLoad) afterLoad();
+    }, function (message) {
+      document.getElementById('invoice-body').innerHTML =
+        '<tr><td colspan="6" style="text-align:center;color:var(--error);padding:24px">' + message + '</td></tr>';
+    });
+  }
+
+  function showListError(message) {
+    alert(message);
+  }
+
+  function renderInvoiceList() {
+    var body = document.getElementById('invoice-body');
+
+    if (myInvoicesList.length === 0) {
+      body.innerHTML = '<tr><td colspan="6"><div class="empty-state">' +
+        '<svg class="icon"><use href="#i-invoice"/></svg>' +
+        '<div>No invoices yet. Invoices are generated automatically after a successful payment.</div>' +
+        '</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = myInvoicesList.map(function (inv) {
+      var d = new Date(inv.issuedAt);
+      var dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      return '<tr>' +
+        '<td>' + inv.invoiceNumber + '</td>' +
+        '<td>' + inv.category + '</td>' +
+        '<td>' + inv.provider + '</td>' +
+        '<td>Rs ' + inv.amount + '</td>' +
+        '<td>' + dateStr + '</td>' +
+        '<td><a class="link" href="invoices.html?id=' + inv.id + '">View</a></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function showDetail(inv) {
+    var d = new Date(inv.issuedAt);
+    var dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+      ', ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+    document.getElementById('invoice-detail-wrap').innerHTML =
+      '<div class="invoice-doc">' +
+      '<div class="invoice-doc-header">' +
+      '<div><div style="font-family:var(--font-display);font-style:italic;font-size:22px;font-weight:600;color:var(--primary)">Rupaiya</div>' +
+      '<div style="font-size:12px;color:var(--secondary);margin-top:2px">Payment Invoice</div></div>' +
+      '<div style="text-align:right"><div style="font-size:13px;font-weight:700">' + inv.invoiceNumber + '</div>' +
+      '<div style="font-size:12px;color:var(--secondary)">' + dateStr + '</div></div>' +
+      '</div>' +
+      '<div class="summary-row"><span>Billed to</span><span>' + currentAccount.name + '</span></div>' +
+      '<div class="summary-row"><span>Category</span><span>' + inv.category + '</span></div>' +
+      '<div class="summary-row"><span>Provider</span><span>' + inv.provider + '</span></div>' +
+      '<div class="summary-row"><span>Payment method</span><span>' + inv.method + '</span></div>' +
+      '<div class="summary-row"><span>Transaction ID</span><span>' + inv.transactionId.substring(0, 8) + '</span></div>' +
+      '<div class="summary-row total" style="font-size:16px"><span>Amount paid</span><span>Rs ' + inv.amount + '</span></div>' +
+      '<div style="margin-top:18px;text-align:center"><span class="chip success" style="font-size:12.5px"><span class="dot"></span>PAID</span></div>' +
+      '</div>';
+
+    document.getElementById('view-list').style.display = 'none';
+    document.getElementById('view-detail').style.display = 'block';
+  }
+
+  function showList() {
+    document.getElementById('view-detail').style.display = 'none';
+    document.getElementById('view-list').style.display = 'block';
+    history.replaceState(null, '', 'invoices.html');
+  }
+
+  function openLogoutModal() {
+    document.getElementById('logout-modal').classList.add('active');
+  }
+
+</script>
+</body>
+</html>

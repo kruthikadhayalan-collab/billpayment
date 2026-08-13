@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Recharge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-recharge" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M7 3h8l3 3v15H7z"/><path d="M10 11h6M10 15h6"/></symbol>
+  <symbol id="i-reminder" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="15" width="3" height="3"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<section id="screen-dashboard">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-brand">Rupaiya</div>
+    </div>
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <div class="avatar" id="avatar-initial">D</div>
+        <div>
+          <div class="profile-name" id="profile-name">Demo User</div>
+          <div class="profile-role">Verified customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <button class="nav-item" onclick="window.location.href='dashboard.html'"><svg class="icon"><use href="#i-dashboard"/></svg><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item active" onclick="window.location.href='recharge.html'"><svg class="icon"><use href="#i-recharge"/></svg><span class="nav-label">Recharge</span></button>
+      <button class="nav-item" onclick="window.location.href='bills.html'"><svg class="icon"><use href="#i-bill"/></svg><span class="nav-label">Utility Bills</span></button>
+      <button class="nav-item" onclick="window.location.href='transactions.html'"><svg class="icon"><use href="#i-history"/></svg><span class="nav-label">Transaction History</span></button>
+      <button class="nav-item" onclick="window.location.href='invoices.html'"><svg class="icon"><use href="#i-invoice"/></svg><span class="nav-label">Invoices</span></button>
+      <button class="nav-item" onclick="alert('Payment Reminders is not part of this project phase yet')"><svg class="icon"><use href="#i-reminder"/></svg><span class="nav-label">Payment Reminders</span></button>
+      <button class="nav-item" onclick="alert('Analytics is not part of this project phase yet')"><svg class="icon"><use href="#i-analytics"/></svg><span class="nav-label">Analytics</span></button>
+      <button class="nav-item" onclick="alert('Reports is an admin-module feature')"><svg class="icon"><use href="#i-reports"/></svg><span class="nav-label">Reports</span></button>
+      <button class="nav-item" onclick="openLogoutModal()"><svg class="icon"><use href="#i-logout"/></svg><span class="nav-label">Logout</span></button>
+    </nav>
+
+    <main class="main-content">
+      <div class="content-header">
+        <div>
+          <div class="content-title">Mobile recharge</div>
+          <div class="content-subtitle">Pick your operator and plan, then confirm payment.</div>
+        </div>
+      </div>
+
+      <div class="flow-shell">
+        <div class="card flow-card">
+
+          <div class="flow-progress">
+            <div class="flow-progress-step" id="prog-1"></div>
+            <div class="flow-progress-step" id="prog-2"></div>
+            <div class="flow-progress-step" id="prog-3"></div>
+          </div>
+
+          <!-- STEP 1: number + operator -->
+          <div id="step-1">
+            <div class="step-title">Enter number and operator</div>
+            <div class="step-subtitle">Recharge module</div>
+
+            <div class="field">
+              <label for="mobile-number">Mobile number</label>
+              <input type="tel" id="mobile-number" placeholder="10-digit mobile number" maxlength="10">
+            </div>
+
+            <div class="field">
+              <label>Operator</label>
+              <div class="operator-grid" id="operator-grid"></div>
+            </div>
+
+            <div class="field-msg" id="error-1"></div>
+            <button class="btn-primary" onclick="goToPlans()">Continue</button>
+          </div>
+
+          <!-- STEP 2: plan selection -->
+          <div id="step-2" style="display:none">
+            <div class="step-title">Choose a plan</div>
+            <div class="step-subtitle" id="plan-subtitle">Plans for your selected operator</div>
+
+            <div class="plan-grid" id="plan-grid"></div>
+
+            <div class="field-msg" id="error-2"></div>
+            <div class="step-actions">
+              <button class="btn-secondary" onclick="showStep(1)">Back</button>
+              <button class="btn-primary" onclick="goToPayment()">Continue</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: payment method + confirm -->
+          <div id="step-3" style="display:none">
+            <div class="step-title">Confirm and pay</div>
+            <div class="step-subtitle">Review your recharge before paying</div>
+
+            <div class="summary-box" id="recharge-summary"></div>
+
+            <div class="field">
+              <label>Payment method</label>
+              <div class="method-grid">
+                <div class="method-option" data-method="UPI" onclick="selectMethod(this)">UPI</div>
+                <div class="method-option" data-method="Debit Card" onclick="selectMethod(this)">Debit Card</div>
+                <div class="method-option" data-method="Credit Card" onclick="selectMethod(this)">Credit Card</div>
+                <div class="method-option" data-method="Net Banking" onclick="selectMethod(this)">Net Banking</div>
+              </div>
+            </div>
+
+            <div class="field-msg" id="error-3"></div>
+            <div class="step-actions">
+              <button class="btn-secondary" onclick="showStep(2)">Back</button>
+              <button class="btn-primary" onclick="payAndRecord()">Pay now</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: processing -->
+          <div id="step-processing" style="display:none">
+            <div class="processing-wrap">
+              <div class="spinner"></div>
+              <div class="content-subtitle">Processing your payment...</div>
+            </div>
+          </div>
+
+          <!-- STEP 5: result -->
+          <div id="step-result" style="display:none"></div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal-box">
+    <div class="modal-title">Log out of Rupaiya?</div>
+    <div class="modal-text">You'll need to sign in again to access your dashboard.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="document.getElementById('logout-modal').classList.remove('active')">Cancel</button>
+      <button class="btn-danger" onclick="clearSession(function(){ window.location.href = 'login.html'; })">Log out</button>
+    </div>
+  </div>
+</div>
+
+<script src="accounts.js"></script>
+<script src="data.js"></script>
+<script>
+
+  var currentAccount = null;
+  var selectedOperator = null;
+  var selectedOperatorName = null;
+  var selectedPlan = null;
+  var selectedPlanData = null;
+  var currentPlans = [];
+  var selectedMethod = null;
+
+  requireSession(function (account) {
+    currentAccount = account;
+    document.getElementById('profile-name').textContent = account.name;
+    document.getElementById('avatar-initial').textContent = account.name.charAt(0).toUpperCase();
+
+    fetchOperators(renderOperators, function (message) {
+      document.getElementById('error-1').textContent = message;
+    });
+  });
+
+  function renderOperators(operators) {
+    var grid = document.getElementById('operator-grid');
+    grid.innerHTML = operators.map(function (op) {
+      return '<div class="operator-tile" data-op="' + op.id + '" data-name="' + op.name + '" onclick="selectOperator(this)">' + op.name + '</div>';
+    }).join('');
+  }
+
+  function selectOperator(el) {
+    document.querySelectorAll('.operator-tile').forEach(function (t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedOperator = el.dataset.op;
+    selectedOperatorName = el.dataset.name;
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll('.method-option').forEach(function (t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedMethod = el.dataset.method;
+  }
+
+  function showStep(n) {
+    ['step-1', 'step-2', 'step-3', 'step-processing', 'step-result'].forEach(function (id) {
+      document.getElementById(id).style.display = 'none';
+    });
+    document.getElementById('step-' + n).style.display = 'block';
+    for (var i = 1; i <= 3; i++) {
+      var bar = document.getElementById('prog-' + i);
+      bar.classList.remove('done', 'current');
+      if (i < n) bar.classList.add('done');
+      if (i === n) bar.classList.add('current');
+    }
+  }
+
+  function goToPlans() {
+    var number = document.getElementById('mobile-number').value.trim();
+    var errorEl = document.getElementById('error-1');
+    if (!/^\d{10}$/.test(number)) { errorEl.textContent = 'Enter a valid 10-digit mobile number.'; return; }
+    if (!selectedOperator) { errorEl.textContent = 'Please select an operator.'; return; }
+    errorEl.textContent = '';
+
+    document.getElementById('plan-subtitle').textContent = 'Loading plans...';
+
+    fetchPlans(selectedOperator, function (plansData) {
+      currentPlans = plansData;
+      document.getElementById('plan-subtitle').textContent = selectedOperatorName + ' plans';
+
+      var planGrid = document.getElementById('plan-grid');
+      planGrid.innerHTML = currentPlans.map(function (p) {
+        return '<div class="plan-card" data-plan="' + p.id + '" onclick="selectPlan(this)">' +
+          '<div class="plan-price">Rs ' + p.price + '</div>' +
+          '<div class="plan-desc">' + p.validity_days + ' days validity</div>' +
+          '</div>';
+      }).join('');
+      selectedPlan = null;
+      selectedPlanData = null;
+
+      showStep(2);
+    }, function (message) {
+      errorEl.textContent = message;
+    });
+  }
+
+  function selectPlan(el) {
+    document.querySelectorAll('.plan-card').forEach(function (t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedPlan = el.dataset.plan;
+    selectedPlanData = currentPlans.filter(function (p) { return p.id === selectedPlan; })[0];
+  }
+
+  function goToPayment() {
+    var errorEl = document.getElementById('error-2');
+    if (!selectedPlan) { errorEl.textContent = 'Please select a plan.'; return; }
+    errorEl.textContent = '';
+
+    var number = document.getElementById('mobile-number').value.trim();
+
+    document.getElementById('recharge-summary').innerHTML =
+      '<div class="summary-row"><span>Mobile number</span><span>' + number + '</span></div>' +
+      '<div class="summary-row"><span>Operator</span><span>' + selectedOperatorName + '</span></div>' +
+      '<div class="summary-row"><span>Plan</span><span>' + selectedPlanData.validity_days + ' days validity</span></div>' +
+      '<div class="summary-row total"><span>Amount</span><span>Rs ' + selectedPlanData.price + '</span></div>';
+
+    showStep(3);
+  }
+
+  function payAndRecord() {
+    var errorEl = document.getElementById('error-3');
+    if (!selectedMethod) { errorEl.textContent = 'Please select a payment method.'; return; }
+    errorEl.textContent = '';
+
+    showStep('processing');
+
+    var number = document.getElementById('mobile-number').value.trim();
+
+    submitRecharge({
+      planId: selectedPlan,
+      mobileNumber: number,
+      method: selectedMethod
+    }, function (result) {
+      renderResult(result);
+    }, function (message) {
+      showStep(3);
+      errorEl.textContent = message;
+    });
+  }
+
+  function renderResult(result) {
+    var resultEl = document.getElementById('step-result');
+
+    if (result.status === 'SUCCESS') {
+      resultEl.innerHTML =
+        '<div class="result-wrap">' +
+        '<div class="result-icon-circle success"><svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg></div>' +
+        '<div class="result-title">Recharge successful</div>' +
+        '<div class="result-sub">Rs ' + result.amount + ' paid via ' + selectedMethod + '</div>' +
+        '<div class="summary-box" style="text-align:left">' +
+        '<div class="summary-row"><span>Transaction ID</span><span>' + result.transactionId + '</span></div>' +
+        '<div class="summary-row"><span>Invoice Number</span><span>' + result.invoiceNumber + '</span></div>' +
+        '</div>' +
+        '<div class="step-actions">' +
+        '<button class="btn-secondary" onclick="window.location.href=\'dashboard.html\'">Back to dashboard</button>' +
+        '<button class="btn-primary" onclick="window.location.href=\'invoices.html?id=' + result.invoiceId + '\'">View invoice</button>' +
+        '</div>' +
+        '</div>';
+    } else {
+      resultEl.innerHTML =
+        '<div class="result-wrap">' +
+        '<div class="result-icon-circle failed"><svg class="icon" style="color:var(--error)"><use href="#i-cross"/></svg></div>' +
+        '<div class="result-title">Payment failed</div>' +
+        '<div class="result-sub">The payment gateway declined this transaction. No amount was charged.</div>' +
+        '<div class="step-actions">' +
+        '<button class="btn-secondary" onclick="window.location.href=\'dashboard.html\'">Back to dashboard</button>' +
+        '<button class="btn-primary" onclick="showStep(3)">Retry payment</button>' +
+        '</div>' +
+        '</div>';
+    }
+
+    showStep('result');
+  }
+
+  function openLogoutModal() {
+    document.getElementById('logout-modal').classList.add('active');
+  }
+
+</script>
+</body>
+</html>

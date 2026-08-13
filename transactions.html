@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Transaction History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-recharge" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M7 3h8l3 3v15H7z"/><path d="M10 11h6M10 15h6"/></symbol>
+  <symbol id="i-reminder" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="15" width="3" height="3"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+</svg>
+
+<section id="screen-dashboard">
+  <div class="topbar">
+    <div class="topbar-left"><div class="topbar-brand">Rupaiya</div></div>
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <div class="avatar" id="avatar-initial">D</div>
+        <div><div class="profile-name" id="profile-name">Demo User</div><div class="profile-role">Verified customer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <button class="nav-item" onclick="window.location.href='dashboard.html'"><svg class="icon"><use href="#i-dashboard"/></svg><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item" onclick="window.location.href='recharge.html'"><svg class="icon"><use href="#i-recharge"/></svg><span class="nav-label">Recharge</span></button>
+      <button class="nav-item" onclick="window.location.href='bills.html'"><svg class="icon"><use href="#i-bill"/></svg><span class="nav-label">Utility Bills</span></button>
+      <button class="nav-item active" onclick="window.location.href='transactions.html'"><svg class="icon"><use href="#i-history"/></svg><span class="nav-label">Transaction History</span></button>
+      <button class="nav-item" onclick="window.location.href='invoices.html'"><svg class="icon"><use href="#i-invoice"/></svg><span class="nav-label">Invoices</span></button>
+      <button class="nav-item" onclick="alert('Payment Reminders is not part of this project phase yet')"><svg class="icon"><use href="#i-reminder"/></svg><span class="nav-label">Payment Reminders</span></button>
+      <button class="nav-item" onclick="alert('Analytics is not part of this project phase yet')"><svg class="icon"><use href="#i-analytics"/></svg><span class="nav-label">Analytics</span></button>
+      <button class="nav-item" onclick="alert('Reports is an admin-module feature')"><svg class="icon"><use href="#i-reports"/></svg><span class="nav-label">Reports</span></button>
+      <button class="nav-item" onclick="openLogoutModal()"><svg class="icon"><use href="#i-logout"/></svg><span class="nav-label">Logout</span></button>
+    </nav>
+
+    <main class="main-content">
+      <div class="content-header">
+        <div>
+          <div class="content-title">Transaction history</div>
+          <div class="content-subtitle">Every recharge and bill payment you've made.</div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar"></div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Transaction ID</th><th>Category</th><th>Provider</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody id="txn-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal-box">
+    <div class="modal-title">Log out of Rupaiya?</div>
+    <div class="modal-text">You'll need to sign in again to access your dashboard.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="document.getElementById('logout-modal').classList.remove('active')">Cancel</button>
+      <button class="btn-danger" onclick="clearSession(function(){ window.location.href = 'login.html'; })">Log out</button>
+    </div>
+  </div>
+</div>
+
+<script src="accounts.js"></script>
+<script src="data.js"></script>
+<script>
+
+  var currentAccount = null;
+  var allTransactions = [];
+  var activeFilter = 'All';
+
+  requireSession(function (account) {
+    currentAccount = account;
+    document.getElementById('profile-name').textContent = account.name;
+    document.getElementById('avatar-initial').textContent = account.name.charAt(0).toUpperCase();
+
+    renderFilters();
+    loadTransactions();
+  });
+
+  function loadTransactions() {
+    document.getElementById('txn-body').innerHTML =
+      '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">Loading...</td></tr>';
+
+    fetchTransactions(function (data) {
+      allTransactions = data;
+      renderTable();
+    }, function (message) {
+      document.getElementById('txn-body').innerHTML =
+        '<tr><td colspan="8" style="text-align:center;color:var(--error);padding:24px">' + message + '</td></tr>';
+    });
+  }
+
+  function renderFilters() {
+    var cats = ['All', 'Recharge', 'Electricity', 'Water', 'Gas', 'Broadband'];
+    var bar = document.getElementById('filter-bar');
+    bar.innerHTML = cats.map(function (c) {
+      return '<button class="filter-chip' + (c === activeFilter ? ' active' : '') + '" onclick="setFilter(\'' + c + '\')">' + c + '</button>';
+    }).join('');
+  }
+
+  function setFilter(cat) {
+    activeFilter = cat;
+    renderFilters();
+    renderTable();
+  }
+
+  function renderTable() {
+    var rows = activeFilter === 'All' ? allTransactions : allTransactions.filter(function (t) { return t.category === activeFilter; });
+    var body = document.getElementById('txn-body');
+
+    if (rows.length === 0) {
+      body.innerHTML = '<tr><td colspan="8"><div class="empty-state">' +
+        '<svg class="icon"><use href="#i-history"/></svg>' +
+        '<div>No transactions in this category yet.</div>' +
+        '</div></td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map(function (t) {
+      var chipClass = t.status === 'SUCCESS' ? 'success' : (t.status === 'FAILED' ? 'failed' : 'pending');
+      var statusLabel = t.status === 'SUCCESS' ? 'Success' : (t.status === 'FAILED' ? 'Failed' : t.status);
+      var d = new Date(t.date);
+      var dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      var invoiceLink = t.status === 'SUCCESS'
+        ? '<a class="link" href="invoices.html?transaction=' + t.id + '">Invoice</a>'
+        : '<span style="color:var(--muted)">-</span>';
+      return '<tr>' +
+        '<td>' + t.id.substring(0, 8) + '</td>' +
+        '<td>' + t.category + '</td>' +
+        '<td>' + t.provider + '</td>' +
+        '<td>Rs ' + t.amount + '</td>' +
+        '<td>' + t.method + '</td>' +
+        '<td><span class="chip ' + chipClass + '"><span class="dot"></span>' + statusLabel + '</span></td>' +
+        '<td>' + dateStr + '</td>' +
+        '<td>' + invoiceLink + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function openLogoutModal() {
+    document.getElementById('logout-modal').classList.add('active');
+  }
+
+</script>
+</body>
+</html>

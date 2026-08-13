@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Bill Payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-recharge" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M7 3h8l3 3v15H7z"/><path d="M10 11h6M10 15h6"/></symbol>
+  <symbol id="i-reminder" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="15" width="3" height="3"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<section id="screen-dashboard">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-brand">Rupaiya</div>
+    </div>
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <div class="avatar" id="avatar-initial">D</div>
+        <div>
+          <div class="profile-name" id="profile-name">Demo User</div>
+          <div class="profile-role">Verified customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <button class="nav-item" onclick="window.location.href='dashboard.html'"><svg class="icon"><use href="#i-dashboard"/></svg><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item" onclick="window.location.href='recharge.html'"><svg class="icon"><use href="#i-recharge"/></svg><span class="nav-label">Recharge</span></button>
+      <button class="nav-item active" onclick="window.location.href='bills.html'"><svg class="icon"><use href="#i-bill"/></svg><span class="nav-label">Utility Bills</span></button>
+      <button class="nav-item" onclick="window.location.href='transactions.html'"><svg class="icon"><use href="#i-history"/></svg><span class="nav-label">Transaction History</span></button>
+      <button class="nav-item" onclick="window.location.href='invoices.html'"><svg class="icon"><use href="#i-invoice"/></svg><span class="nav-label">Invoices</span></button>
+      <button class="nav-item" onclick="alert('Payment Reminders is not part of this project phase yet')"><svg class="icon"><use href="#i-reminder"/></svg><span class="nav-label">Payment Reminders</span></button>
+      <button class="nav-item" onclick="alert('Analytics is not part of this project phase yet')"><svg class="icon"><use href="#i-analytics"/></svg><span class="nav-label">Analytics</span></button>
+      <button class="nav-item" onclick="alert('Reports is an admin-module feature')"><svg class="icon"><use href="#i-reports"/></svg><span class="nav-label">Reports</span></button>
+      <button class="nav-item" onclick="openLogoutModal()"><svg class="icon"><use href="#i-logout"/></svg><span class="nav-label">Logout</span></button>
+    </nav>
+
+    <main class="main-content">
+      <div class="content-header">
+        <div>
+          <div class="content-title">Pay a utility bill</div>
+          <div class="content-subtitle">Select a category and biller, fetch your bill, then pay.</div>
+        </div>
+      </div>
+
+      <div class="flow-shell">
+        <div class="card flow-card">
+
+          <div class="flow-progress">
+            <div class="flow-progress-step" id="prog-1"></div>
+            <div class="flow-progress-step" id="prog-2"></div>
+            <div class="flow-progress-step" id="prog-3"></div>
+          </div>
+
+          <!-- STEP 1: category + biller + consumer number -->
+          <div id="step-1">
+            <div class="step-title">Select biller</div>
+            <div class="step-subtitle">Bill payment module</div>
+
+            <div class="field">
+              <label>Category</label>
+              <div class="operator-grid" id="category-grid" style="grid-template-columns:repeat(4,1fr)"></div>
+            </div>
+
+            <div class="field" id="biller-field" style="display:none">
+              <label>Biller</label>
+              <div class="biller-list" id="biller-list"></div>
+            </div>
+
+            <div class="field" id="consumer-field" style="display:none">
+              <label for="consumer-number">Consumer / account number</label>
+              <input type="text" id="consumer-number" placeholder="e.g. 100234567">
+            </div>
+
+            <div class="field-msg" id="error-1"></div>
+            <button class="btn-primary" onclick="fetchBill()">Fetch bill</button>
+          </div>
+
+          <!-- STEP 2: bill amount + confirm -->
+          <div id="step-2" style="display:none">
+            <div class="step-title">Bill details</div>
+            <div class="step-subtitle" id="bill-subtitle"></div>
+
+            <div class="fetch-result" id="bill-details"></div>
+
+            <div class="field-msg" id="error-2"></div>
+            <div class="step-actions">
+              <button class="btn-secondary" onclick="showStep(1)">Back</button>
+              <button class="btn-primary" onclick="goToPayment()">Continue</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: payment method + confirm -->
+          <div id="step-3" style="display:none">
+            <div class="step-title">Confirm and pay</div>
+            <div class="step-subtitle">Review before paying</div>
+
+            <div class="summary-box" id="bill-summary"></div>
+
+            <div class="field">
+              <label>Payment method</label>
+              <div class="method-grid">
+                <div class="method-option" data-method="UPI" onclick="selectMethod(this)">UPI</div>
+                <div class="method-option" data-method="Debit Card" onclick="selectMethod(this)">Debit Card</div>
+                <div class="method-option" data-method="Credit Card" onclick="selectMethod(this)">Credit Card</div>
+                <div class="method-option" data-method="Net Banking" onclick="selectMethod(this)">Net Banking</div>
+              </div>
+            </div>
+
+            <div class="field-msg" id="error-3"></div>
+            <div class="step-actions">
+              <button class="btn-secondary" onclick="showStep(2)">Back</button>
+              <button class="btn-primary" onclick="payAndRecord()">Pay now</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: processing -->
+          <div id="step-processing" style="display:none">
+            <div class="processing-wrap">
+              <div class="spinner"></div>
+              <div class="content-subtitle">Processing your payment...</div>
+            </div>
+          </div>
+
+          <!-- STEP 5: result -->
+          <div id="step-result" style="display:none"></div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal-box">
+    <div class="modal-title">Log out of Rupaiya?</div>
+    <div class="modal-text">You'll need to sign in again to access your dashboard.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="document.getElementById('logout-modal').classList.remove('active')">Cancel</button>
+      <button class="btn-danger" onclick="clearSession(function(){ window.location.href = 'login.html'; })">Log out</button>
+    </div>
+  </div>
+</div>
+
+<script src="accounts.js"></script>
+<script src="data.js"></script>
+<script>
+
+  var currentAccount = null;
+  var selectedCategory = null;
+  var selectedBiller = null;
+  var selectedBillerName = null;
+  var selectedMethod = null;
+  var billAmount = 0;
+
+  var categories = ['Electricity', 'Water', 'Gas', 'Broadband'];
+
+  requireSession(function (account) {
+    currentAccount = account;
+    document.getElementById('profile-name').textContent = account.name;
+    document.getElementById('avatar-initial').textContent = account.name.charAt(0).toUpperCase();
+
+    renderCategories();
+    var prefill = getQueryParam('category');
+    if (prefill && categories.indexOf(prefill) !== -1) {
+      var tile = document.querySelector('.operator-tile[data-cat="' + prefill + '"]');
+      if (tile) selectCategory(tile);
+    }
+  });
+
+  function renderCategories() {
+    var grid = document.getElementById('category-grid');
+    grid.innerHTML = categories.map(function (c) {
+      return '<div class="operator-tile" data-cat="' + c + '" onclick="selectCategory(this)">' + c + '</div>';
+    }).join('');
+  }
+
+  function selectCategory(el) {
+    document.querySelectorAll('#category-grid .operator-tile').forEach(function (t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedCategory = el.dataset.cat;
+    selectedBiller = null;
+
+    var billerList = document.getElementById('biller-list');
+    billerList.innerHTML = '<div style="color:var(--secondary);font-size:13px">Loading billers...</div>';
+
+    fetchBillersForCategory(selectedCategory, function (catBillers) {
+      billerList.innerHTML = catBillers.map(function (b) {
+        return '<div class="biller-row" data-biller="' + b.id + '" data-name="' + b.name + '" onclick="selectBiller(this)">' +
+          '<div><div class="biller-name">' + b.name + '</div><div class="biller-category">' + b.category + '</div></div>' +
+          '</div>';
+      }).join('');
+    }, function (message) {
+      billerList.innerHTML = '<div style="color:var(--error);font-size:13px">' + message + '</div>';
+    });
+
+    document.getElementById('biller-field').style.display = 'block';
+    document.getElementById('consumer-field').style.display = 'block';
+  }
+
+  function selectBiller(el) {
+    document.querySelectorAll('.biller-row').forEach(function (t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedBiller = el.dataset.biller;
+    selectedBillerName = el.dataset.name;
+  }
+
+  function selectMethod(el) {
+    document.querySelectorAll('.method-option').forEach(function (t) { t.classList.remove('selected'); });
+    el.classList.add('selected');
+    selectedMethod = el.dataset.method;
+  }
+
+  function showStep(n) {
+    ['step-1', 'step-2', 'step-3', 'step-processing', 'step-result'].forEach(function (id) {
+      document.getElementById(id).style.display = 'none';
+    });
+    document.getElementById('step-' + n).style.display = 'block';
+    for (var i = 1; i <= 3; i++) {
+      var bar = document.getElementById('prog-' + i);
+      bar.classList.remove('done', 'current');
+      if (i < n) bar.classList.add('done');
+      if (i === n) bar.classList.add('current');
+    }
+  }
+
+  function fetchBill() {
+    var errorEl = document.getElementById('error-1');
+    var consumerNumber = document.getElementById('consumer-number').value.trim();
+
+    if (!selectedCategory) { errorEl.textContent = 'Please select a category.'; return; }
+    if (!selectedBiller) { errorEl.textContent = 'Please select a biller.'; return; }
+    if (!consumerNumber) { errorEl.textContent = 'Please enter your consumer/account number.'; return; }
+    errorEl.textContent = '';
+
+    fetchBillAmount({ billerId: selectedBiller, consumerNumber: consumerNumber }, function (data) {
+      billAmount = data.amount;
+
+      document.getElementById('bill-subtitle').textContent = selectedBillerName + ' - ' + selectedCategory;
+      document.getElementById('bill-details').innerHTML =
+        '<div class="summary-row"><span>Consumer number</span><span>' + consumerNumber + '</span></div>' +
+        '<div class="summary-row"><span>Biller</span><span>' + selectedBillerName + '</span></div>' +
+        '<div class="summary-row total"><span>Amount due</span><span>Rs ' + billAmount + '</span></div>';
+
+      showStep(2);
+    }, function (message) {
+      errorEl.textContent = message;
+    });
+  }
+
+  function goToPayment() {
+    var consumerNumber = document.getElementById('consumer-number').value.trim();
+
+    document.getElementById('bill-summary').innerHTML =
+      '<div class="summary-row"><span>Biller</span><span>' + selectedBillerName + '</span></div>' +
+      '<div class="summary-row"><span>Consumer number</span><span>' + consumerNumber + '</span></div>' +
+      '<div class="summary-row total"><span>Amount</span><span>Rs ' + billAmount + '</span></div>';
+
+    showStep(3);
+  }
+
+  function payAndRecord() {
+    var errorEl = document.getElementById('error-3');
+    if (!selectedMethod) { errorEl.textContent = 'Please select a payment method.'; return; }
+    errorEl.textContent = '';
+
+    showStep('processing');
+
+    var consumerNumber = document.getElementById('consumer-number').value.trim();
+
+    submitBillPayment({
+      billerId: selectedBiller,
+      consumerNumber: consumerNumber,
+      amount: billAmount,
+      method: selectedMethod
+    }, function (result) {
+      renderResult(result);
+    }, function (message) {
+      showStep(3);
+      errorEl.textContent = message;
+    });
+  }
+
+  function renderResult(result) {
+    var resultEl = document.getElementById('step-result');
+
+    if (result.status === 'SUCCESS') {
+      resultEl.innerHTML =
+        '<div class="result-wrap">' +
+        '<div class="result-icon-circle success"><svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg></div>' +
+        '<div class="result-title">Payment successful</div>' +
+        '<div class="result-sub">Rs ' + result.amount + ' paid to ' + selectedBillerName + ' via ' + selectedMethod + '</div>' +
+        '<div class="summary-box" style="text-align:left">' +
+        '<div class="summary-row"><span>Transaction ID</span><span>' + result.transactionId + '</span></div>' +
+        '<div class="summary-row"><span>Invoice Number</span><span>' + result.invoiceNumber + '</span></div>' +
+        '</div>' +
+        '<div class="step-actions">' +
+        '<button class="btn-secondary" onclick="window.location.href=\'dashboard.html\'">Back to dashboard</button>' +
+        '<button class="btn-primary" onclick="window.location.href=\'invoices.html?id=' + result.invoiceId + '\'">View invoice</button>' +
+        '</div>' +
+        '</div>';
+    } else {
+      resultEl.innerHTML =
+        '<div class="result-wrap">' +
+        '<div class="result-icon-circle failed"><svg class="icon" style="color:var(--error)"><use href="#i-cross"/></svg></div>' +
+        '<div class="result-title">Payment failed</div>' +
+        '<div class="result-sub">The payment gateway declined this transaction. No amount was charged.</div>' +
+        '<div class="step-actions">' +
+        '<button class="btn-secondary" onclick="window.location.href=\'dashboard.html\'">Back to dashboard</button>' +
+        '<button class="btn-primary" onclick="showStep(3)">Retry payment</button>' +
+        '</div>' +
+        '</div>';
+    }
+
+    showStep('result');
+  }
+
+  function openLogoutModal() {
+    document.getElementById('logout-modal').classList.add('active');
+  }
+
+</script>
+</body>
+</html>

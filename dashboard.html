@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-recharge" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M7 3h8l3 3v15H7z"/><path d="M10 11h6M10 15h6"/></symbol>
+  <symbol id="i-reminder" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 21V3M3 21h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="15" width="3" height="3"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 2h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 22h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.067-.395.1-.796.1-1.2Z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<section id="screen-dashboard">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-brand">Rupaiya</div>
+      <div class="search-box">
+        <svg class="icon" style="width:15px;height:15px"><use href="#i-search"/></svg>
+        <input type="text" placeholder="Search transactions, bills, providers..." onkeydown="if(event.key==='Enter'){alert('Search is not wired up in this demo')}">
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" onclick="alert('3 new notifications (demo only)')">
+        <svg class="icon"><use href="#i-bell"/></svg><span class="dot"></span>
+      </button>
+      <button class="icon-btn" onclick="alert('No new messages')">
+        <svg class="icon"><use href="#i-mail"/></svg>
+      </button>
+      <button class="icon-btn" onclick="alert('Settings is not part of this demo')">
+        <svg class="icon"><use href="#i-settings"/></svg>
+      </button>
+      <div class="profile-chip">
+        <div class="avatar" id="avatar-initial">D</div>
+        <div>
+          <div class="profile-name" id="profile-name">Demo User</div>
+          <div class="profile-role">Verified customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar" id="sidebar">
+      <button class="nav-item active" onclick="window.location.href='dashboard.html'"><svg class="icon"><use href="#i-dashboard"/></svg><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item" onclick="window.location.href='recharge.html'"><svg class="icon"><use href="#i-recharge"/></svg><span class="nav-label">Recharge</span></button>
+      <button class="nav-item" onclick="window.location.href='bills.html'"><svg class="icon"><use href="#i-bill"/></svg><span class="nav-label">Utility Bills</span></button>
+      <button class="nav-item" onclick="window.location.href='transactions.html'"><svg class="icon"><use href="#i-history"/></svg><span class="nav-label">Transaction History</span></button>
+      <button class="nav-item" onclick="window.location.href='invoices.html'"><svg class="icon"><use href="#i-invoice"/></svg><span class="nav-label">Invoices</span></button>
+      <button class="nav-item" onclick="setActiveNav(this)"><svg class="icon"><use href="#i-reminder"/></svg><span class="nav-label">Payment Reminders</span></button>
+      <button class="nav-item" onclick="setActiveNav(this)"><svg class="icon"><use href="#i-analytics"/></svg><span class="nav-label">Analytics</span></button>
+      <button class="nav-item" onclick="setActiveNav(this)"><svg class="icon"><use href="#i-reports"/></svg><span class="nav-label">Reports</span></button>
+      <button class="nav-item" id="logout-nav-item" onclick="openLogoutModal()"><svg class="icon"><use href="#i-logout"/></svg><span class="nav-label">Logout</span></button>
+    </nav>
+
+    <main class="main-content">
+      <div class="content-header">
+        <div>
+          <div class="content-title">Dashboard overview</div>
+          <div class="content-subtitle">Here's what's happening with your account today.</div>
+        </div>
+        <button class="btn-secondary" style="flex:none; padding:9px 16px;" onclick="openLogoutModal()">
+          <span style="display:flex; align-items:center; gap:7px;"><svg class="icon" style="width:15px;height:15px"><use href="#i-logout"/></svg>Logout</span>
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-top"><div class="kpi-icon" style="background:var(--primary-tint)"><svg class="icon" style="color:var(--primary)"><use href="#i-history"/></svg></div></div>
+          <div class="kpi-label">Total Transactions</div>
+          <div class="kpi-value">1,284</div>
+          <span class="kpi-change up">+8.2% this month</span>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-top"><div class="kpi-icon" style="background:var(--warning-tint)"><svg class="icon" style="color:var(--warning)"><use href="#i-invoice"/></svg></div></div>
+          <div class="kpi-label">Monthly Expenditure</div>
+          <div class="kpi-value">Rs 42,650</div>
+          <span class="kpi-change up">+3.1% vs last month</span>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-top"><div class="kpi-icon" style="background:var(--error-tint)"><svg class="icon" style="color:var(--error)"><use href="#i-reminder"/></svg></div></div>
+          <div class="kpi-label">Pending Bills</div>
+          <div class="kpi-value">6</div>
+          <span class="kpi-change down">-2 from last week</span>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-top"><div class="kpi-icon" style="background:var(--success-tint)"><svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg></div></div>
+          <div class="kpi-label">Successful Payments</div>
+          <div class="kpi-value">1,201</div>
+          <span class="kpi-change up">+5.6% this month</span>
+        </div>
+      </div>
+
+      <div class="section-title">Quick actions</div>
+      <div class="quick-grid">
+        <button class="quick-tile" onclick="window.location.href='recharge.html'"><svg class="icon"><use href="#i-recharge"/></svg>Recharge Mobile</button>
+        <button class="quick-tile" onclick="window.location.href='bills.html?category=Electricity'"><svg class="icon"><use href="#i-bill"/></svg>Pay Electricity</button>
+        <button class="quick-tile" onclick="window.location.href='bills.html?category=Water'"><svg class="icon"><use href="#i-bill"/></svg>Pay Water</button>
+        <button class="quick-tile" onclick="window.location.href='bills.html?category=Gas'"><svg class="icon"><use href="#i-bill"/></svg>Pay Gas</button>
+        <button class="quick-tile" onclick="window.location.href='bills.html?category=Broadband'"><svg class="icon"><use href="#i-bill"/></svg>Broadband Payment</button>
+        <button class="quick-tile" onclick="alert('Insurance is not part of this project scope')"><svg class="icon"><use href="#i-shield"/></svg>Insurance Payment</button>
+        <button class="quick-tile" onclick="window.location.href='invoices.html'"><svg class="icon"><use href="#i-invoice"/></svg>Generate Invoice</button>
+        <button class="quick-tile" onclick="window.location.href='transactions.html'"><svg class="icon"><use href="#i-history"/></svg>Transaction History</button>
+      </div>
+
+      <div class="section-title">Analytics</div>
+      <div class="analytics-grid">
+        <div class="card panel">
+          <div class="panel-title">Monthly payment trend</div>
+          <div class="bar-chart">
+            <div class="bar-col"><div class="bar" style="height:45%"></div><span class="bar-month">Mar</span></div>
+            <div class="bar-col"><div class="bar" style="height:62%"></div><span class="bar-month">Apr</span></div>
+            <div class="bar-col"><div class="bar" style="height:38%"></div><span class="bar-month">May</span></div>
+            <div class="bar-col"><div class="bar" style="height:80%"></div><span class="bar-month">Jun</span></div>
+            <div class="bar-col"><div class="bar" style="height:70%"></div><span class="bar-month">Jul</span></div>
+            <div class="bar-col"><div class="bar" style="height:95%;background:var(--primary-dark)"></div><span class="bar-month">Aug</span></div>
+          </div>
+        </div>
+        <div class="card panel">
+          <div class="panel-title">Expense distribution</div>
+          <div class="donut-wrap">
+            <div class="donut" style="background:conic-gradient(var(--primary) 0% 45%, var(--warning) 45% 68%, var(--success) 68% 86%, var(--secondary) 86% 100%)">
+              <div class="donut-hole"><strong>Rs 42.6k</strong><span>this month</span></div>
+            </div>
+            <div class="legend">
+              <div class="legend-row"><span class="legend-dot" style="background:var(--primary)"></span>Recharge<span>45%</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--warning)"></span>Electricity<span>23%</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--success)"></span>Broadband<span>18%</span></div>
+              <div class="legend-row"><span class="legend-dot" style="background:var(--secondary)"></span>Other<span>14%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Recent transactions</div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Transaction ID</th><th>Category</th><th>Provider</th><th>Amount</th><th>Status</th><th>Timestamp</th></tr></thead>
+          <tbody id="recent-txn-body">
+            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="card panel">
+          <div class="panel-title">Upcoming due dates</div>
+          <div class="reminder-row">
+            <span class="reminder-dot" style="background:var(--error)"></span>
+            <div class="reminder-info"><div class="name">Electricity - TNEB</div><div class="due">Due in 2 days</div></div>
+            <div class="reminder-amount">Rs 1,150</div>
+            <button class="pay-btn" onclick="alert('Opening quick pay (demo only)')">Pay</button>
+          </div>
+          <div class="reminder-row">
+            <span class="reminder-dot" style="background:var(--warning)"></span>
+            <div class="reminder-info"><div class="name">Broadband - ACT Fibernet</div><div class="due">Due in 5 days</div></div>
+            <div class="reminder-amount">Rs 999</div>
+            <button class="pay-btn" onclick="alert('Opening quick pay (demo only)')">Pay</button>
+          </div>
+          <div class="reminder-row">
+            <span class="reminder-dot" style="background:var(--success)"></span>
+            <div class="reminder-info"><div class="name">Insurance premium</div><div class="due">Due in 12 days</div></div>
+            <div class="reminder-amount">Rs 2,400</div>
+            <button class="pay-btn" onclick="alert('Opening quick pay (demo only)')">Pay</button>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-title">Notifications</div>
+          <div class="reminder-row">
+            <svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg>
+            <div class="reminder-info"><div class="name">Payment successful</div><div class="due">Airtel recharge of Rs 299 - just now</div></div>
+          </div>
+          <div class="reminder-row">
+            <svg class="icon" style="color:var(--error)"><use href="#i-bill"/></svg>
+            <div class="reminder-info"><div class="name">Payment failed</div><div class="due">Broadband payment did not go through</div></div>
+          </div>
+          <div class="reminder-row">
+            <svg class="icon" style="color:var(--warning)"><use href="#i-reminder"/></svg>
+            <div class="reminder-info"><div class="name">Bill due soon</div><div class="due">Electricity bill due in 2 days</div></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal-box">
+    <div class="modal-title">Log out of Rupaiya?</div>
+    <div class="modal-text">You'll need to sign in again to access your dashboard.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+      <button class="btn-danger" onclick="confirmLogout()">Log out</button>
+    </div>
+  </div>
+</div>
+
+<script src="accounts.js"></script>
+<script src="data.js"></script>
+<script>
+
+  requireSession(function (account) {
+    document.getElementById('profile-name').textContent = account.name;
+    document.getElementById('avatar-initial').textContent = account.name.charAt(0).toUpperCase();
+
+    renderRecentTransactions();
+  });
+
+  function renderRecentTransactions() {
+    var body = document.getElementById('recent-txn-body');
+
+    fetchTransactions(function (data) {
+      var rows = data.slice(0, 6);
+
+      if (rows.length === 0) {
+        body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">' +
+          'No transactions yet. <a class="link" href="recharge.html">Make a recharge</a> or ' +
+          '<a class="link" href="bills.html">pay a bill</a> to see it here.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = rows.map(function (t) {
+        var chipClass = t.status === 'SUCCESS' ? 'success' : (t.status === 'FAILED' ? 'failed' : 'pending');
+        var statusLabel = t.status === 'SUCCESS' ? 'Success' : (t.status === 'FAILED' ? 'Failed' : t.status);
+        var d = new Date(t.date);
+        var timestamp = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ', ' +
+          d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        return '<tr>' +
+          '<td>' + t.id.substring(0, 8) + '</td>' +
+          '<td>' + t.category + '</td>' +
+          '<td>' + t.provider + '</td>' +
+          '<td>Rs ' + t.amount + '</td>' +
+          '<td><span class="chip ' + chipClass + '"><span class="dot"></span>' + statusLabel + '</span></td>' +
+          '<td>' + timestamp + '</td>' +
+          '</tr>';
+      }).join('');
+    }, function (message) {
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--error);padding:24px">' + message + '</td></tr>';
+    });
+  }
+
+  function setActiveNav(el) {
+    document.querySelectorAll('.nav-item').forEach(function (item) { item.classList.remove('active'); });
+    el.classList.add('active');
+    var label = el.querySelector('.nav-label').textContent;
+    alert(label + ' is not part of this project phase yet');
+  }
+
+  function openLogoutModal() {
+    document.getElementById('logout-modal').classList.add('active');
+  }
+  function closeLogoutModal() {
+    document.getElementById('logout-modal').classList.remove('active');
+  }
+  function confirmLogout() {
+    clearSession(function () {
+      window.location.href = 'login.html';
+    });
+  }
+
+</script>
+</body>
+</html>
