@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<section id="screen-register">
+  <div class="register-shell">
+
+    <div class="progress-track" id="progress-track"></div>
+
+    <div class="register-card">
+
+      <form id="register-form">
+
+        <div class="reg-step active" data-step="1">
+          <div class="step-title">Personal information</div>
+          <div class="step-subtitle">Tell us who you are.</div>
+          <div class="field"><label>Full name</label><input type="text" id="reg-name" placeholder="e.g. Arjun Kumar"></div>
+          <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="you@example.com"></div>
+          <div class="field-grid">
+            <div class="field"><label>Phone number</label><input type="tel" id="reg-phone" placeholder="10-digit number"></div>
+            <div class="field"><label>Date of birth</label><input type="date" id="reg-dob"></div>
+          </div>
+          <div class="field-msg" id="error-1"></div>
+        </div>
+
+        <div class="reg-step" data-step="2">
+          <div class="step-title">Address</div>
+          <div class="step-subtitle">Where should we reach you?</div>
+          <div class="field-grid">
+            <div class="field"><label>State</label><input type="text" id="reg-state" placeholder="Tamil Nadu"></div>
+            <div class="field"><label>City</label><input type="text" id="reg-city" placeholder="Chennai"></div>
+          </div>
+          <div class="field"><label>PIN code</label><input type="text" id="reg-pin" placeholder="6-digit PIN"></div>
+          <div class="field-msg" id="error-2"></div>
+        </div>
+
+        <div class="reg-step" data-step="3">
+          <div class="step-title">Security</div>
+          <div class="step-subtitle">Set up how you'll sign in.</div>
+          <div class="field"><label>Username</label><input type="text" id="reg-username" placeholder="Choose a username"></div>
+          <div class="field-grid">
+            <div class="field"><label>Password</label><input type="password" id="reg-password" placeholder="Create a password"></div>
+            <div class="field"><label>Confirm password</label><input type="password" id="reg-confirm" placeholder="Re-enter password"></div>
+          </div>
+          <div class="field"><label>Security question</label><input type="text" id="reg-question" placeholder="e.g. First school name"></div>
+          <div class="field"><label>Security answer</label><input type="text" id="reg-answer" placeholder="Your answer"></div>
+          <div class="field-msg" id="error-3"></div>
+        </div>
+
+        <div class="reg-step" data-step="4">
+          <div class="step-title">Review and confirm</div>
+          <div class="step-subtitle">Check your details before creating the account.</div>
+          <div id="review-list"></div>
+          <label class="terms-line"><input type="checkbox" id="reg-terms"> I accept the Terms of Service and Privacy Policy.</label>
+          <div class="field-msg" id="error-4"></div>
+        </div>
+
+      </form>
+
+      <div class="step-actions">
+        <button type="button" class="btn-secondary" id="reg-back" onclick="registerBack()">Back</button>
+        <button type="button" class="btn-primary" id="reg-next" onclick="registerNext()">Continue</button>
+      </div>
+
+      <div class="auth-footer-link">Already have an account? <a href="login.html" class="link" style="text-decoration:none">Login</a></div>
+    </div>
+  </div>
+</section>
+
+<script src="accounts.js"></script>
+<script>
+
+  var stepLabels = ['Personal', 'Address', 'Security', 'Confirm'];
+  var currentStep = 1;
+  var totalSteps = 4;
+
+  function renderProgress() {
+    var track = document.getElementById('progress-track');
+    track.innerHTML = '';
+    for (var i = 1; i <= totalSteps; i++) {
+      var stepDiv = document.createElement('div');
+      stepDiv.className = 'progress-step' + (i < currentStep ? ' done' : '') + (i === currentStep ? ' current' : '');
+      var dot = document.createElement('div');
+      dot.className = 'progress-dot';
+      dot.textContent = i;
+      if (i < currentStep) {
+        dot.innerHTML = '<svg class="icon" style="width:13px;height:13px;stroke:#fff"><use href="#i-check"/></svg>';
+      }
+      var label = document.createElement('div');
+      label.className = 'progress-label';
+      label.textContent = stepLabels[i - 1];
+      stepDiv.appendChild(dot);
+      stepDiv.appendChild(label);
+      track.appendChild(stepDiv);
+      if (i < totalSteps) {
+        var line = document.createElement('div');
+        line.className = 'progress-line' + (i < currentStep ? ' done' : '');
+        track.appendChild(line);
+      }
+    }
+  }
+
+  function showStep(step) {
+    document.querySelectorAll('.reg-step').forEach(function (el) {
+      el.classList.toggle('active', Number(el.dataset.step) === step);
+    });
+    document.getElementById('reg-back').style.visibility = step === 1 ? 'hidden' : 'visible';
+    document.getElementById('reg-next').textContent = step === totalSteps ? 'Create account' : 'Continue';
+    renderProgress();
+  }
+
+  function validateStep(step) {
+    var errorEl = document.getElementById('error-' + step);
+    errorEl.textContent = '';
+
+    if (step === 1) {
+      var name = document.getElementById('reg-name').value.trim();
+      var email = document.getElementById('reg-email').value.trim();
+      var phone = document.getElementById('reg-phone').value.trim();
+      if (!name || !email || !phone) { errorEl.textContent = 'Please fill in name, email, and phone.'; return false; }
+    }
+    if (step === 2) {
+      var state = document.getElementById('reg-state').value.trim();
+      var city = document.getElementById('reg-city').value.trim();
+      var pin = document.getElementById('reg-pin').value.trim();
+      if (!state || !city || !pin) { errorEl.textContent = 'Please fill in state, city, and PIN.'; return false; }
+    }
+    if (step === 3) {
+      var username = document.getElementById('reg-username').value.trim();
+      var password = document.getElementById('reg-password').value;
+      var confirm = document.getElementById('reg-confirm').value;
+      if (!username || !password || !confirm) { errorEl.textContent = 'Please fill in all security fields.'; return false; }
+      if (password !== confirm) { errorEl.textContent = 'Passwords do not match.'; return false; }
+    }
+    if (step === 4) {
+      if (!document.getElementById('reg-terms').checked) { errorEl.textContent = 'Please accept the terms to continue.'; return false; }
+    }
+    return true;
+  }
+
+  function buildReview() {
+    var rows = [
+      ['Full name', document.getElementById('reg-name').value],
+      ['Email', document.getElementById('reg-email').value],
+      ['Phone', document.getElementById('reg-phone').value],
+      ['City / State', document.getElementById('reg-city').value + ', ' + document.getElementById('reg-state').value],
+      ['Username', document.getElementById('reg-username').value]
+    ];
+    var html = '';
+    rows.forEach(function (r) {
+      html += '<div class="review-row"><span>' + r[0] + '</span><span>' + (r[1] || '-') + '</span></div>';
+    });
+    document.getElementById('review-list').innerHTML = html;
+  }
+
+  function registerNext() {
+    if (!validateStep(currentStep)) return;
+
+    if (currentStep === totalSteps) {
+      var errorEl = document.getElementById('error-4');
+      var btn = document.getElementById('reg-next');
+      var payload = {
+        name: document.getElementById('reg-name').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim(),
+        password: document.getElementById('reg-password').value,
+        city: document.getElementById('reg-city').value.trim(),
+        state: document.getElementById('reg-state').value.trim(),
+        pinCode: document.getElementById('reg-pin').value.trim()
+      };
+
+      errorEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      registerAccount(payload, function (data) {
+        setSession(data.token, function () {
+          window.location.href = 'dashboard.html';
+        });
+      }, function (message) {
+        btn.disabled = false;
+        btn.textContent = 'Create account';
+        errorEl.textContent = message;
+      });
+      return;
+    }
+
+    currentStep++;
+    if (currentStep === totalSteps) buildReview();
+    showStep(currentStep);
+  }
+
+  function registerBack() {
+    if (currentStep === 1) return;
+    currentStep--;
+    showStep(currentStep);
+  }
+
+  showStep(currentStep);
+
+</script>
+</body>
+</html>

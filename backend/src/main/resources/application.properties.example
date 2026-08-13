@@ -1,0 +1,9 @@
+server.port=8080
+
+spring.datasource.url=jdbc:mysql://localhost:3306/rupaiya
+spring.datasource.username=root
+spring.datasource.password=YOUR_MYSQL_PASSWORD_HERE
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# Never commit real credentials to source control - for a real deployment
+# this should come from an environment variable, not a checked-in file.
