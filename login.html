@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupaiya - Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+</svg>
+
+<section id="screen-login">
+
+  <div class="brand-side">
+    <svg class="geo" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="rupee-grid" width="90" height="90" patternUnits="userSpaceOnUse">
+          <text x="8" y="55" font-family="Fraunces, serif" font-size="46" font-weight="500" fill="#ffffff" fill-opacity="0.055">₹</text>
+        </pattern>
+      </defs>
+      <rect width="400" height="600" fill="url(#rupee-grid)"/>
+      <text x="-70" y="430" font-family="Fraunces, serif" font-style="italic" font-weight="500" font-size="320" fill="#ffffff" fill-opacity="0.06">₹</text>
+      <line x1="0" y1="470" x2="400" y2="470" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    </svg>
+    <div class="brand-content">
+      <div class="brand-mark">Rupaiya</div>
+      <div class="brand-tagline">Unified digital payment platform for recharge,<br>utility bills, and transaction management.</div>
+      <div class="badge-row">
+        <span class="badge"><svg class="icon"><use href="#i-lock"/></svg>Encrypted</span>
+        <span class="badge"><svg class="icon"><use href="#i-shield"/></svg>Secure Login</span>
+        <span class="badge"><svg class="icon"><use href="#i-bolt"/></svg>Fast Transactions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-side">
+    <div class="auth-card">
+      <div class="auth-title">Sign in to your account</div>
+      <div class="auth-subtitle">Enter your credentials to access your dashboard.</div>
+
+      <div class="field" id="login-email-field">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter'){attemptLogin()}">
+      </div>
+      <div class="field" id="login-password-field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter'){attemptLogin()}">
+      </div>
+      <div class="field-msg" id="login-error"></div>
+
+      <div class="row-between">
+        <label class="checkbox-line"><input type="checkbox"> Remember me</label>
+        <button type="button" class="link" onclick="alert('Password reset is not part of this demo')">Forgot password?</button>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="attemptLogin()">Login</button>
+
+      <div class="demo-hint">Demo credentials — email: <strong>demo@rupaiya.com</strong>, password: <strong>demo123</strong></div>
+
+      <div class="auth-footer-link">New here? <a href="register.html" class="link" style="text-decoration:none">Create an account</a></div>
+    </div>
+  </div>
+</section>
+
+<script src="accounts.js"></script>
+<script>
+
+  var prefillEmail = getQueryParam('email');
+  if (prefillEmail) {
+    document.getElementById('login-email').value = prefillEmail;
+  }
+
+  function attemptLogin() {
+    var email = document.getElementById('login-email').value.trim();
+    var password = document.getElementById('login-password').value;
+    var errorEl = document.getElementById('login-error');
+    var btn = document.querySelector('.btn-primary');
+
+    if (!email || !password) {
+      errorEl.textContent = 'Please enter both email and password.';
+      return;
+    }
+
+    errorEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+
+    loginAccount(email, password, function (data) {
+      setSession(data.token, function () {
+        window.location.href = 'dashboard.html';
+      });
+    }, function (message) {
+      btn.disabled = false;
+      btn.textContent = 'Login';
+      errorEl.textContent = message;
+    });
+  }
+
+</script>
+</body>
+</html>
